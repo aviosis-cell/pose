@@ -541,22 +541,22 @@ const dr=$('#drop');
 ['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('over')}));
 dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
 
-const prompt=()=>{
+const prompt=(g)=>{
  const c=$('#custom').value.trim(),x=E.find(v=>v.id===expr);
  const body=`Keep her exact body shape, weight and proportions - if she is curvier, fuller or slimmer, keep it exactly so and adapt the new pose naturally to her real body. Do not slim, reshape or idealize the body or the face.`;
  const keep=`Keep it exactly the same person: identical face shape, bone structure, eyes, nose, lip shape, skin tone and texture, makeup, eyebrows, facial hair and hairstyle. ${body} Keep the same clothing, bag, shoes and accessories. Keep exactly the same background and place as in the original photo, with the same lighting, colors and camera framing. Photorealistic, natural anatomy, correct hands.`;
  const ex=expr==='none'?'Keep the facial expression as it is.':`Change ONLY the facial expression to ${x.en} - the expression changes, the face itself and the makeup do not.`;
- if(typeof sel==='number'&&P[sel].img&&!P[sel].back){
+ if(!g&&typeof sel==='number'&&P[sel].img&&!P[sel].back){
   const hair=mode==='hair';
   return `Edit the FIRST image, a photo of a real person. Change ONLY her body pose so it matches the pose of the figure in the SECOND image: ${P[sel].en}. The second image is ONLY a pose${hair?' and hairstyle':''} reference: do not copy its cream color, smooth sculpted face, body shape, clothes, background or anything else. Keep the person from the first image exactly: the same face and identity, same face shape, eyes, nose, lips, skin tone and makeup. ${body} ${hair?'Change her hairstyle to the hairstyle of the figure in the second image, in her own natural hair color, texture and length as close as possible. Keep her exact clothes, bag, shoes and accessories.':'Keep her exact hairstyle, hair color and length, and her exact clothes, bag, shoes and accessories.'}${c?` Extra note from the user in Hebrew: "${c}".`:''} ${expr==='none'?'':ex+' '}The background must stay exactly the background of the first image - the same place, objects, colors, lighting and camera framing. Never use the background, place or light of the second image. Photorealistic, natural anatomy, correct hands.`;
  }
  if(sel==='ref')return `Make the person in the FIRST image take exactly the same body pose as the person in the SECOND image: same arm, hand, leg and torso positions, head tilt and body angle. Use the second image ONLY as a pose reference - do not copy that person's face, body shape, clothes or background.${c?` Extra note from the user in Hebrew: "${c}".`:''} ${ex} ${keep}`;
  let ps;
- if(sel!==null)ps=`Change ONLY the body pose of the person to: ${P[sel].en}.${P[sel].back?` This is a back view: the person turns their back to the camera. ${mode==='hair'&&P[sel].img?'Use the second image only as a pose and hairstyle reference; change her hairstyle to match it in her own hair color, and keep':'Keep the same hairstyle, hair color and length,'} clothing, bag and body shape. If any part of the face is still visible, it must remain the exact same person.`:''}${c?` Extra note from the user in Hebrew: "${c}".`:''}`;
+ if(sel!==null)ps=`Change ONLY the body pose of the person to: ${P[sel].en}.${P[sel].back?` This is a back view: the person turns their back to the camera. ${!g&&mode==='hair'&&P[sel].img?'Use the second image only as a pose and hairstyle reference; change her hairstyle to match it in her own hair color, and keep':'Keep the same hairstyle, hair color and length,'} clothing, bag and body shape. If any part of the face is still visible, it must remain the exact same person.`:''}${c?` Extra note from the user in Hebrew: "${c}".`:''}`;
  else if(twSel.size)ps=`Keep the person's current body pose almost exactly as it is and make only these small adjustments: ${[...twSel].map(i=>T[i].en).join('; ')}.${c?` Extra note from the user in Hebrew: "${c}".`:''} Everything else in the pose stays the same.`;
  else if(c)ps=`Change the body pose as the user describes it in Hebrew: "${c}".`;
  else ps='Keep the body pose exactly as it is.';
- return `Edit this photo of a person. ${ps} ${ex} ${keep}`;
+ return `Edit this photo of a person. ${ps} ${ex} ${keep}${g?' Do not redraw or regenerate the face: keep the face exactly as in the original photo, only rotated if the head turns. Do not change the body size or shape at all - the same waist, hips, arms, legs and weight as in the photo.':''}`;
 };
 
 const out=$('#out'),res=$('#result');
@@ -612,11 +612,11 @@ const fail=e=>{
 };
 const gem=async()=>{
  let copied=false;
- try{await navigator.clipboard.writeText(prompt());copied=true}catch(e){}
+ try{await navigator.clipboard.writeText(prompt(true));copied=true}catch(e){}
  show(`<div class="wait"><p>${copied?'ההוראה הועתקה.':'ההוראה מוכנה, צריך להעתיק אותה:'}</p>
-  ${copied?'':`<p style="direction:ltr;text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all">${esc(prompt())}</p>`}
-  <ol class="steps"><li>לפתוח את ג'מיני, באפליקציה או באתר</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':(typeof sel==='number'&&P[sel].img&&(!P[sel].back||mode==='hair'))?'לצרף שתי תמונות: קודם את התמונה שלך, אחר כך את תמונת הפוזה. כדי שתמונת הפוזה תהיה בגלריה, לוחצים למטה על לשמור את תמונת הפוזה ובוחרים לשמור תמונה':'לצרף את התמונה שלך'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
-  <div class="acts">${(typeof sel==='number'&&P[sel].img)?'<button class="link" id="savePose">לשמור את תמונת הפוזה לטלפון</button>':''}<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
+  ${copied?'':`<p style="direction:ltr;text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all">${esc(prompt(true))}</p>`}
+  <ol class="steps"><li>לפתוח את ג'מיני, באפליקציה או באתר</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':'לצרף רק את התמונה שלך, בלי תמונת הפוזה. ככה ג׳מיני לא מעתיק פנים או גוף מהפסל'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
+  <div class="acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
   <p class="hint">בג'מיני החינמי יש מכסה יומית נדיבה של תמונות.</p></div>`);
  const sp=$('#savePose');
  if(sp)sp.onclick=async()=>{
