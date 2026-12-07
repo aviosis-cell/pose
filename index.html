@@ -670,11 +670,11 @@ const done=url=>{
   <input type="range" min="0" max="100" value="50" id="cut" aria-label="השוואה לפני ואחרי"></div>
   <div class="tags"><span>לפני</span><span>אחרי</span></div></div>
   <div class="acts"><button class="btn" id="dl">לשמור את התמונה</button><button class="link" id="again">עוד גרסה</button><button class="link" id="gem2">לנסות בג'מיני</button></div>
-  <p class="hint">גוררים את הקו כדי להשוות.</p>`);
+  <p class="hint">גוררים את הקו כדי להשוות. באייפון: לשמור את התמונה, ואז שמירת תמונה, והיא נכנסת לגלריה.</p>`);
  const box=$('#box');$('#cut').oninput=e=>{box.style.setProperty('--cut',e.target.value+'%');box.querySelector('.bar').style.left=e.target.value+'%'};
  $('#again').onclick=run;$('#gem2').onclick=gem;
  $('#dl').onclick=async()=>{
-  try{const b=await (await fetch(url)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pose.png';document.body.appendChild(a);a.click();a.remove()}
+  try{const b=await (await fetch(url)).blob();const f=new File([b],'pose.png',{type:b.type||'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pose.png';document.body.appendChild(a);a.click();a.remove()}
   catch(e){window.open(url,'_blank')}
  };
 };
