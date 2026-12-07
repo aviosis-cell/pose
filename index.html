@@ -557,7 +557,13 @@ const prompt=(g)=>{
  else if(twSel.size)ps=`Keep the person's current body pose almost exactly as it is and make only these small adjustments: ${[...twSel].map(i=>T[i].en).join('; ')}.${c?` Extra note from the user in Hebrew: "${c}".`:''} Everything else in the pose stays the same.`;
  else if(c)ps=`Change the body pose as the user describes it in Hebrew: "${c}".`;
  else ps='Keep the body pose exactly as it is.';
- return `Edit this photo of a person. ${ps} ${ex} ${keep}${g?' Do not redraw or regenerate the face: keep the face exactly as in the original photo, only rotated if the head turns. Do not change the body size or shape at all - the same waist, hips, arms, legs and weight as in the photo.':''}`;
+ if(g)return `IMPORTANT - this is a small EDIT of my real photo, not a new picture.
+1. My face must stay 100% the same as in the photo: same face shape, eyes, nose, lips, skin and makeup. Do not redraw, beautify or change the face.
+2. My body must stay 100% the same as in the photo: same size, waist, hips, arms, legs and weight. Do not make me slimmer, curvier or different.
+3. Keep my hair, my clothes and the background exactly as they are. ${noAdd.replace(/she does not have/g,'I do not have')}
+4. Change ONLY the position of my body: ${ps.replace(/^Change ONLY the body pose of the person to: /,'')}
+${expr==='none'?'':ex+'\n'}Photorealistic, natural anatomy, correct hands. Check before you answer: if the face or body look different from my photo, fix it.`;
+ return `Edit this photo of a person. ${ps} ${ex} ${keep}`;
 };
 
 const out=$('#out'),res=$('#result');
