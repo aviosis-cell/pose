@@ -83,6 +83,15 @@ h1{font-weight:200;font-size:clamp(34px,6vw,50px);line-height:1.1;letter-spacing
 .card:active{transform:scale(.98)}
 .card svg,.card .ph{width:76%;aspect-ratio:60/100;height:auto}
 .card .ph{object-fit:cover;filter:grayscale(1);opacity:.85}
+.card.photo{padding:0;overflow:hidden;border-radius:12px;justify-content:flex-end;min-height:clamp(220px,62vw,300px)}
+.card.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card.photo:hover>img{transform:scale(1.03)}
+.card.photo::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(20,20,18,.55))}
+.card.photo .k,.card.photo .nm{position:relative;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);text-align:start;align-self:stretch;padding:0 12px}
+.card.photo .k{opacity:.85;margin:0}
+.card.photo .nm{font-size:16px;padding-bottom:12px}
+.card.photo[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.sh-top img{width:110px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
 .card .k{font:400 11px/1.2 var(--fl);color:var(--mute);letter-spacing:.06em;margin-top:12px}
 .card .nm{font:400 14px/1.3 var(--fl);color:var(--ink);margin-top:2px}
 .card[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:-1px}
@@ -279,6 +288,12 @@ const S='Qwen/Qwen-Image-Edit-2511';
 const C={s:'עמידה',i:'ישיבה',m:'תנועה',b:'מהגב'};
 const SP={wall:'קיר',stairs:'מדרגות',chair:'כיסא',floor:'רצפה',out:'בחוץ'};
 const P=[
+ {id:'grab',he:'תופסת את הרצועות',c:'s',sp:['out'],img:'img/grab.webp',en:'standing relaxed facing the camera, both hands holding the backpack or vest straps at chest height, weight on one leg, a soft smile',
+  d:['לעמוד מול המצלמה, משקל על רגל אחת','שתי הידיים תופסות את רצועות התיק בגובה החזה','חיוך קטן ומבט ישר למצלמה'],t:'לצלם מגובה המותניים, קצת מלמטה',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,36],[27,29]],[[36,24],[38,36],[33,29]]],l:[[[27,52],[26,73],[24,95]],[[33,52],[35,73],[37,95]]]},
+ {id:'lakewalk',he:'הליכה ליד האגם',c:'m',sp:['out'],img:'img/lakewalk.webp',en:'walking slowly toward the camera on a trail, arms relaxed and swinging slightly, a calm soft smile',
+  d:['ללכת לאט לכיוון המצלמה','הידיים רפויות וזזות בטבעיות','מבט קדימה וחיוך קטן'],t:'מי שמצלם נשאר במקום, ואת מתקרבת',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,37],[21,50]],[[36,24],[39,37],[41,49]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[34,72],[36,92]]]},
  {id:'relax',he:'עמידה רגועה',c:'s',sp:[],en:'standing relaxed and natural, weight shifted onto one leg, arms hanging loosely at the sides',
   d:['להעביר את המשקל לרגל אחת','לשחרר את הכתפיים למטה','לתת לידיים ליפול בחופשיות'],t:'לצלם מגובה החזה, קצת מלמטה',
   h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[38,38],[39,51]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[35,72],[37,95]]]},
@@ -440,7 +455,7 @@ const render=()=>{
  $('#spots').innerHTML='<span>איפה אתה?</span>'+Object.keys(SP).map(k=>`<button data-s="${k}" aria-pressed="${spot===k}">${SP[k]}</button>`).join('');
  const list=P.map((o,i)=>[o,i]).filter(([o])=>(cat==='all'||o.c===cat)&&(!spot||o.sp.includes(spot)));
  const refCard=`<button class="card ref" data-i="ref" aria-pressed="${sel==='ref'}">${refUrl?`<img class="ph" src="${refUrl}" alt="">`:`<svg viewBox="0 0 60 100" aria-hidden="true"><path class="fig sm" d="M30 40V60M20 50H40"/></svg>`}<span class="k">הפוזות שלי</span><span class="nm">${refUrl?'פוזה מתמונה':'מתמונה שלך'}</span></button>`;
- $('#poses').innerHTML=refCard+list.map(([o,i],k)=>`<button class="card" data-i="${i}" aria-pressed="${sel===i}" style="animation-delay:${.05+k*.04}s">${draw(o)}<span class="k">${C[o.c]}</span><span class="nm">${o.he}</span></button>`).join('');
+ $('#poses').innerHTML=refCard+list.map(([o,i],k)=>o.img?`<button class="card photo" data-i="${i}" aria-pressed="${sel===i}" style="animation-delay:${.05+k*.04}s"><img src="${o.img}" alt="" loading="lazy"><span class="k">${C[o.c]}</span><span class="nm">${o.he}</span></button>`:`<button class="card" data-i="${i}" aria-pressed="${sel===i}" style="animation-delay:${.05+k*.04}s">${draw(o)}<span class="k">${C[o.c]}</span><span class="nm">${o.he}</span></button>`).join('');
  const ch=$('#chosen');
  if(sel===null){ch.hidden=true}else{ch.hidden=false;ch.innerHTML=`נבחרה: <b>${sel==='ref'?'פוזה מתמונה שלך':P[sel].he}</b>${sel!=='ref'?'<button class="link" id="chCam">לצלם איתה</button>':''}`;const cc=$('#chCam');if(cc)cc.onclick=()=>camOpen(sel)}
 };
@@ -460,7 +475,7 @@ const close=()=>{sheet.classList.remove('on');veil.classList.remove('on')};
 veil.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const openSheet=i=>{
  const o=P[i];
- $('#shBody').innerHTML=`<div class="sh-top">${draw(o)}<div><p>${C[o.c]}${o.sp.length?' · '+o.sp.map(k=>SP[k]).join(', '):''}</p><h2 id="shName">${o.he}</h2></div></div>
+ $('#shBody').innerHTML=`<div class="sh-top">${o.img?`<img src="${o.img}" alt="">`:draw(o)}<div><p>${C[o.c]}${o.sp.length?' · '+o.sp.map(k=>SP[k]).join(', '):''}</p><h2 id="shName">${o.he}</h2></div></div>
   <ol class="dir">${o.d.map(x=>`<li>${x}</li>`).join('')}</ol><p class="tip">טיפ למצלמה: ${o.t}</p>
   <div class="sh-acts"><button class="btn" id="shFix">לתקן תמונה לפוזה הזו</button><button class="link" id="shCam">לצלם עם הדמות</button></div>`;
  sheet.classList.add('on');veil.classList.add('on');
