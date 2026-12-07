@@ -619,7 +619,15 @@ const gem=async()=>{
   <ol class="steps"><li>לפתוח את ג'מיני, שיחה חדשה</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':'לצרף רק את התמונה שלך, בלי תמונת הפוזה. ככה ג׳מיני לא מעתיק פנים או גוף מהפסל'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
   <div class="acts"><button class="btn" id="cpy">להעתיק את ההוראה</button><a class="link" style="display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
   <details style="margin-top:16px"><summary class="hint" style="cursor:pointer">לראות את ההוראה</summary><p dir="ltr" style="text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all;-webkit-user-select:all;margin-top:8px">${esc(pr)}</p></details>
-  <p class="hint">אם יצא שהפנים או הגוף השתנו, לכתוב לו: הפנים והגוף השתנו, תחזיר אותם בדיוק כמו בתמונה המקורית ותשנה רק את הפוזה.</p></div>`);
+  <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--hair)"><p style="margin:0;color:var(--ink)">הפנים או הגוף השתנו?</p><p class="hint" style="margin-top:6px">באותה שיחה בג'מיני, להדביק את ההודעה הזאת ולשלוח.</p><div class="acts" style="margin-top:12px"><button class="link" id="cpyFix">להעתיק הודעת תיקון</button></div>
+  <p class="hint">אם גם זה לא עוזר: שיחה חדשה, רק התמונה המקורית, ושינוי קטן כל פעם.</p></div></div>`);
+ const FIX=`The face and the body changed. That is wrong.
+Go back to my ORIGINAL photo and start again from it.
+Keep my face exactly as it is in the original photo: same face shape, eyes, nose, lips, skin and makeup. Do not redraw the face.
+Keep my body exactly as it is in the original photo: same size, waist, hips, arms, legs and weight. Do not make me slimmer or different.
+Change ONLY the position of my arms, legs and head to the new pose. Everything else stays exactly the same.`;
+ const cp=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();x.setSelectionRange(0,99999);const ok=document.execCommand('copy');x.remove();return ok}catch(_){return false}}};
+ $('#cpyFix').onclick=async()=>{const ok=await cp(FIX);const b=$('#cpyFix');b.textContent=ok?'הועתק ✓':'לא הצליח להעתיק';setTimeout(()=>{if(b)b.textContent='להעתיק הודעת תיקון'},2200)};
  $('#cpy').onclick=async()=>{const ok=await copy();const b=$('#cpy');b.textContent=ok?'הועתק ✓':'לא הצליח, להעתיק מלמטה';if(ok)setTimeout(()=>{if(b)b.textContent='להעתיק את ההוראה'},2200)};
 };
 // camera with see-through pose figure
