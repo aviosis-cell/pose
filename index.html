@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פוזה אחרת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400&family=IBM+Plex+Sans+Hebrew:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* סגנון: קו נקי · מבנה: מדף אחד, שלוש תחנות · ביקורת: P4 H4 E4 S4 R5 V4 · מבחן AI: עבר
+   VOICE: שקט, ביתי, בלי מכירה
+   IDEA: קיר לבן עם מדף עץ דק; הפוזות עומדות עליו כמו פסלוני עץ קטנים
+   PICTURE: התמונה שלך תלויה על הקיר, הדמויות על המדף
+   COLOUR and TYPE: לבן חם, עץ אש, נגיעת מרווה; היבו דק, פלקס עברי לתוויות
+   LAYOUT: עמודה אחת לטלפון, שתי עמודות מעל 900 */
+:root{color-scheme:light dark;
+--wall:light-dark(#FAF9F6,#1d1d1b);--paper:light-dark(#FFFFFF,#262624);--linen:light-dark(#F1EEE8,#2c2b28);
+--ash:light-dark(#E2D6C4,#5b5246);--stone:light-dark(#C9C6C0,#55534f);--accent:#9AA597;
+--ink:light-dark(#2E2E2C,#ECEAE5);--mute:light-dark(#7D7A75,#A6A39D);--hair:light-dark(#E6E3DD,#3a3935);
+--f:'Heebo',system-ui,sans-serif;--fl:'IBM Plex Sans Hebrew','Heebo',sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--wall);color:var(--ink);font:300 16px/1.8 var(--f);min-height:100dvh}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.light{position:fixed;inset:0 auto 0 0;width:60vw;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse at 0 30%,light-dark(rgba(255,255,255,.9),rgba(255,255,255,.03)),transparent 70%);
+ animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 48px}
+header{max-width:520px}
+.eyebrow{font:400 13px/1.4 var(--fl);color:var(--mute);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--hair);margin:0 0 18px}
+h1{font-weight:200;font-size:clamp(34px,6vw,50px);line-height:1.1;letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mute);margin:0;max-width:44ch}
+</style>
+<div class="light" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+ <p class="eyebrow">צילום אחד, פוזה אחרת</p>
+ <h1>יצאת טוב, רק הגוף עמד לא נכון</h1>
+ <p class="lead">בוחרים פוזה מהספרייה ומצלמים איתה, או מתקנים תמונה שכבר צילמת. הפנים נשארות שלך. חינם, בלי הרשמה.</p>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,56px);margin-top:clamp(28px,5vw,52px)}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}.stage>section:last-child{position:sticky;top:24px}}
+.step{font:500 12px/1 var(--fl);color:var(--mute);letter-spacing:.06em;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.step b{font:300 13px/1 var(--fl);letter-spacing:.12em;color:var(--accent);direction:ltr}
+.frame{position:relative;background:var(--paper);padding:14px 14px 40px;transform:rotate(-.7deg);transition:transform .8s var(--ease)}
+.frame::after{content:"";position:absolute;inset:8% 4% -3%;background:rgba(40,40,40,.07);filter:blur(18px);z-index:-1}
+.frame:hover{transform:rotate(0)}
+.drop{display:grid;place-items:center;aspect-ratio:4/5;max-height:62vh;width:100%;background:var(--linen);cursor:pointer;text-align:center;color:var(--mute);position:relative;overflow:hidden}
+.drop.over{outline:1px dashed var(--accent);outline-offset:-10px}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--linen)}
+.drop span{font-size:15px;padding:0 20px}
+.drop u{text-decoration-thickness:1px;text-underline-offset:5px}
+.cap{position:absolute;bottom:10px;inset-inline:14px;font:400 13px/1.4 var(--fl);color:var(--mute);display:flex;justify-content:space-between}
+.cap button{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--mute);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<main class="stage">
+
+
+<style>
+.cats{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 4px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;background:none;border:0;padding:8px 0;min-height:42px;cursor:pointer;font:400 15px var(--fl);color:var(--mute);border-bottom:1px solid transparent;white-space:nowrap}
+.cats button i{font-style:normal;font-size:12px;letter-spacing:.06em;margin-inline-start:5px;color:var(--stone)}
+.cats button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.spots{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
+.spots span{font:400 13px var(--fl);color:var(--mute);margin-inline-end:4px}
+.spots button{background:none;border:1px solid var(--hair);padding:5px 12px;min-height:34px;cursor:pointer;font:400 13px var(--fl);color:var(--mute)}
+.spots button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(132px,46%),1fr));gap:10px;margin-top:16px}
+.card{position:relative;background:var(--paper);border:0;padding:16px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;animation:in .8s var(--ease) forwards;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-3px)}
+.card:active{transform:scale(.98)}
+.card svg,.card .ph{width:76%;aspect-ratio:60/100;height:auto}
+.card .ph{object-fit:cover;filter:grayscale(1);opacity:.85}
+.card .k{font:400 11px/1.2 var(--fl);color:var(--mute);letter-spacing:.06em;margin-top:12px}
+.card .nm{font:400 14px/1.3 var(--fl);color:var(--ink);margin-top:2px}
+.card[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:-1px}
+.card[aria-pressed=true]::after{content:"";position:absolute;top:10px;inset-inline-start:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.card:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.card.ref{background:transparent;outline:1px dashed var(--stone);outline-offset:-1px}
+.fig{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+:root{--mq:light-dark(#AEB8B3,#7f8984);--mqd:light-dark(#98A39D,#6b7570)}
+.mq{opacity:.88}
+.mq .b{fill:var(--mq);stroke:var(--mq);stroke-linecap:round;stroke-linejoin:round}
+.mq path.b{fill:none}.mq path.b.t{fill:var(--mq)}
+.mq .dim{opacity:.55}
+.mq .j{fill:var(--mqd)}
+.mq .sp{fill:none;stroke:var(--mqd);stroke-width:.9;stroke-linecap:round}
+.mq .hl{fill:none;stroke:#fff;stroke-opacity:.32;stroke-linecap:round}
+.sex{display:flex;gap:6px;align-items:center;margin-top:10px}
+.sex span{font:400 13px var(--fl);color:var(--mute);margin-inline-end:4px}
+.sex button{background:none;border:1px solid var(--hair);padding:5px 14px;min-height:34px;cursor:pointer;font:400 13px var(--fl);color:var(--mute)}
+.sex button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--paper)}
+.tw{margin-top:22px}
+.tw>p{font:400 13px/1.4 var(--fl);color:var(--mute);margin:0 0 8px}
+.tw>p b{font-weight:400;color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.tl button{position:relative;background:var(--paper);border:0;padding:10px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:400 12px/1.25 var(--fl);color:var(--mute);min-height:44px;transition:transform .4s var(--ease)}
+.tl button:active{transform:scale(.97)}
+.tl svg{width:46px;height:77px}
+.tl .gh .mq{opacity:.3;--mq:var(--stone);--mqd:var(--stone)}
+.tl svg>.mq{--mq:light-dark(#8E9A93,#9fb0a6);--mqd:light-dark(#7A877F,#8a9b91)}
+.tl button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:-1px;color:var(--ink)}
+.tl button[aria-pressed=true]::after{content:"";position:absolute;top:8px;inset-inline-start:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tw.off .tl{opacity:.45}
+.faces{margin-top:22px}
+.faces>p{font:400 13px/1.4 var(--fl);color:var(--mute);margin:0 0 8px}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.fl button{background:var(--paper);border:0;padding:10px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:400 12px/1.2 var(--fl);color:var(--mute);min-height:64px}
+.fl svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fl svg .fd{fill:var(--ink);stroke:none}
+.fl button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:-1px;color:var(--ink)}
+.sm{stroke:var(--stone);opacity:1}
+.chosen{display:flex;align-items:center;gap:14px;margin-top:18px;min-height:44px;font:400 14px var(--fl);color:var(--mute)}
+.chosen b{font-weight:400;color:var(--ink)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* sheet */
+.veil{position:fixed;inset:0;z-index:30;background:rgba(30,30,28,.32);opacity:0;pointer-events:none;transition:opacity .4s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:31;inset-inline:0;bottom:0;margin:0 auto;max-width:560px;max-height:88dvh;overflow:auto;background:var(--wall);padding:14px max(5vw,20px) calc(22px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .55s var(--ease)}
+.sheet.on{transform:none}
+.grab{width:36px;height:3px;background:var(--hair);margin:0 auto 14px}
+.sh-top{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.sh-top svg{width:110px;height:auto;aspect-ratio:60/100;background:var(--paper);padding:8px}
+.sh-top h2{font-weight:200;font-size:30px;line-height:1.1;margin:4px 0 0}
+.sh-top p{margin:0;font:400 12px var(--fl);color:var(--mute);letter-spacing:.06em}
+.dir{list-style:none;padding:0;margin:20px 0 0;counter-reset:d}
+.dir li{counter-increment:d;display:grid;grid-template-columns:28px minmax(0,1fr);padding:9px 0;border-top:1px solid var(--hair)}
+.dir li::before{content:counter(d);font:300 13px var(--fl);color:var(--accent);direction:ltr}
+.tip{margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--hair);color:var(--mute);font-size:15px}
+.sh-acts{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:20px}
+/* camera */
+.cam{position:fixed;inset:0;z-index:40;background:#141413;color:#f4f2ee;display:none;touch-action:none}
+.cam.on{display:block}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .mir{transform:scaleX(-1)}
+.ov{position:absolute;left:50%;top:46%;height:var(--oh,68%);aspect-ratio:60/100;transform:translate(-50%,-50%) translate(var(--ox,0px),var(--oy,0px)) scaleX(var(--of,1));opacity:var(--oo,.6);cursor:grab}
+.ov .fig{stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke;opacity:1}
+.ov .mq{--mq:#fff;--mqd:#dcdcdc;opacity:1}
+.ov .hl{stroke:#9aa;stroke-opacity:.35}
+.ov .sm{stroke:rgba(255,255,255,.6)}
+.cbar{position:absolute;inset-inline:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cam button{background:none;border:0;color:inherit;font:400 14px var(--fl);min-height:44px;padding:6px 4px;cursor:pointer}
+.cam button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+.shot{width:70px;height:70px;border-radius:50%;border:3px solid #fff!important;background:rgba(255,255,255,.18)!important}
+.sl{display:flex;gap:16px;margin-bottom:10px;font:400 12px var(--fl)}
+.sl label{flex:1;display:flex;flex-direction:column;gap:2px}
+.sl input{width:100%;accent-color:#fff}
+.ctop{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.count{position:absolute;inset:0;display:grid;place-items:center;font:200 120px var(--f);pointer-events:none}
+.snap{position:absolute;inset:0;background:#141413;display:none;flex-direction:column}
+.snap.on{display:flex}
+.snap img{flex:1;min-height:0;width:100%;object-fit:contain}
+.snap .crow{padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.camerr{position:absolute;inset:0;display:none;background:#141413;z-index:2;place-items:center;text-align:center;padding:30px;line-height:1.7}
+.own{margin-top:22px}
+.own label{display:block;font:400 13px/1.4 var(--fl);color:var(--mute);margin-bottom:6px}
+.own input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair);padding:10px 0;font-size:16px;outline:none}
+.own input:focus{border-bottom-color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:22px 28px;align-items:center;margin-top:30px}
+.btn{background:var(--ink);color:var(--wall);border:0;padding:14px 26px;min-height:48px;cursor:pointer;font-weight:400;letter-spacing:.02em;transition:transform .2s var(--ease),opacity .3s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.link{background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;color:var(--ink);font-weight:300}
+.hint{font:400 13px/1.6 var(--fl);color:var(--mute);margin:12px 0 0}
+</style>
+<section aria-labelledby="s2">
+ <p class="step" id="s2"><b>01</b>ספריית הפוזות</p>
+ <div class="cats" id="cats" role="group" aria-label="סוג פוזה"></div>
+ <div class="sex" id="sex" role="group" aria-label="דמות"><span>הדמות:</span><button data-x="f">אישה</button><button data-x="m">גבר</button></div>
+ <div class="spots" id="spots" role="group" aria-label="איפה אתה"></div>
+ <div class="grid" id="poses" role="group" aria-label="פוזות"></div>
+ <div class="chosen" id="chosen" hidden></div>
+
+</section>
+<section aria-labelledby="s1">
+ <p class="step" id="s1"><b>02</b>תמונה שכבר צילמת, לתיקון</p>
+ <div class="frame">
+  <label class="drop" id="drop" for="file">
+   <span id="dropTxt">לגעת כאן ולבחור תמונה<br><u>או לגרור אותה לכאן</u></span>
+  </label>
+  <input type="file" id="file" accept="image/*">
+  <input type="file" id="refFile" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="תמונת פוזה">
+  <div class="cap"><span id="meta">אדם אחד, הגוף נראה לפחות עד הברכיים</span><button id="clear" hidden>להחליף</button></div>
+ </div>
+ <div class="tw off" id="twBox"><p id="twHead">שינויים קטנים בפוזה שבתמונה. אפשר לבחור כמה. <b>קודם להעלות תמונה</b></p><div class="tl" id="tweaks" role="group" aria-label="שינויים קטנים"></div></div>
+ <div class="faces"><p>ואולי גם הבעת פנים אחרת? רק ההבעה משתנה, לא הפנים והאיפור</p><div class="fl" id="faces" role="group" aria-label="הבעת פנים"></div></div>
+ <div class="own">
+  <label for="custom">או לתאר במילים שלך, לא חובה</label>
+  <input id="custom" placeholder="למשל: נשען על הקיר עם רגל אחת מקופלת" autocomplete="off">
+ </div>
+ <div class="go">
+  <button class="btn" id="run" disabled>לשנות את התמונה</button>
+  <button class="link" id="gem" disabled>לעשות את זה בג'מיני</button>
+ </div>
+ <p class="hint" id="hint">קודם תמונה, אחר כך פוזה.</p>
+</section>
+</main>
+
+<style>
+.result{margin-top:clamp(40px,7vw,80px);border-top:1px solid var(--hair);padding-top:28px}
+.result[hidden]{display:none}
+.cmp{position:relative;max-width:560px;background:var(--paper);padding:14px;transform:rotate(.5deg)}
+.cmp .box{position:relative;overflow:hidden;background:var(--linen);aspect-ratio:var(--ar,4/5)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp .before{clip-path:inset(0 0 0 var(--cut,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:1px;background:var(--paper);box-shadow:0 0 0 .5px var(--stone)}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tags{display:flex;justify-content:space-between;font:400 13px var(--fl);color:var(--mute);margin-top:10px}
+.wait{max-width:560px}
+.wait p{margin:0;color:var(--mute)}
+.line{height:1px;background:var(--hair);margin:18px 0;position:relative;overflow:hidden}
+.line::after{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:var(--accent);animation:run 2.2s ease-in-out infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.acts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px}
+.err{color:var(--ink);background:var(--linen);padding:16px 18px;max-width:560px;margin:0}
+.steps{margin:14px 0 0;padding-inline-start:20px;color:var(--mute)}
+</style>
+<section class="result" id="result" hidden aria-live="polite">
+ <p class="step"><b>03</b>התוצאה</p>
+ <div id="out"></div>
+</section>
+
+<style>
+details{margin-top:56px;border-top:1px solid var(--hair);padding-top:18px;max-width:560px}
+summary{cursor:pointer;font:400 14px var(--fl);color:var(--mute);min-height:44px;display:flex;align-items:center}
+details p{color:var(--mute);margin:8px 0}
+details input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--hair);padding:10px 0;font-size:16px;direction:ltr;text-align:left;outline:none}
+details a{color:var(--ink)}
+footer{margin-top:40px;font:400 13px var(--fl);color:var(--mute)}
+</style>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName"><div class="grab"></div><div id="shBody"></div></div>
+<div class="cam" id="cam" role="dialog" aria-label="מצלמה עם דמות">
+ <video id="vid" playsinline muted autoplay></video>
+ <svg class="ov" id="ov" viewBox="0 0 60 100" aria-hidden="true"></svg>
+ <div class="count" id="count"></div>
+ <div class="ctop"><button id="camX">סגירה</button><button id="camFlip">להחליף מצלמה</button></div>
+ <div class="cbar">
+  <div class="sl"><label>גודל הדמות<input type="range" id="oh" min="30" max="95" value="68"></label><label>שקיפות<input type="range" id="oo" min="15" max="100" value="60"></label></div>
+  <div class="crow">
+   <div id="timers"><button data-t="0" aria-pressed="false">מיד</button> <button data-t="3" aria-pressed="true">3 שנ'</button> <button data-t="10" aria-pressed="false">10 שנ'</button></div>
+   <button class="shot" id="shot" aria-label="לצלם"></button>
+   <button id="ovFlip">היפוך דמות</button>
+  </div>
+ </div>
+ <div class="snap" id="snap"><img id="snapImg" alt="הצילום"><div class="crow"><button id="snapAgain">לצלם שוב</button><button id="snapSave">לשמור</button><button id="snapUse">לתקן את הפוזה בה</button></div></div>
+ <div class="camerr" id="camErr"></div>
+</div>
+
+<details>
+ <summary>למה לפעמים צריך לחכות, ואיך מקבלים יותר</summary>
+ <p>השינוי נעשה על מודל פתוח שרץ בחינם בשרתי הקהילה של הוגינג פייס. בלי חשבון יש מכסה קטנה מאוד ביום, ולפעמים יש תור.</p>
+ <p>עם חשבון חינמי מקבלים מכסה גדולה יותר: נרשמים לאתר, נכנסים להגדרות ויוצרים מפתח גישה מסוג קריאה, ומדביקים כאן.</p>
+ <p><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">לעמוד יצירת המפתח</a></p>
+ <input id="tok" placeholder="hf_..." autocomplete="off" spellcheck="false" aria-label="מפתח גישה">
+ <p>המפתח נשמר רק בדפדפן הזה.</p>
+</details>
+<footer>הפנים נשמרות טוב, לא מושלם. כדאי לנסות כמה גרסאות.</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const S='Qwen/Qwen-Image-Edit-2511';
+// x,y in a 60x100 box; ground at 96. c: s=standing i=sitting m=motion. sp: spots
+const C={s:'עמידה',i:'ישיבה',m:'תנועה',b:'מהגב'};
+const SP={wall:'קיר',stairs:'מדרגות',chair:'כיסא',floor:'רצפה',out:'בחוץ'};
+const P=[
+ {id:'relax',he:'עמידה רגועה',c:'s',sp:[],en:'standing relaxed and natural, weight shifted onto one leg, arms hanging loosely at the sides',
+  d:['להעביר את המשקל לרגל אחת','לשחרר את הכתפיים למטה','לתת לידיים ליפול בחופשיות'],t:'לצלם מגובה החזה, קצת מלמטה',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[38,38],[39,51]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[35,72],[37,95]]]},
+ {id:'cross',he:'ידיים שלובות',c:'s',sp:['wall'],en:'standing confidently with both arms crossed over the chest',
+  d:['לשלב ידיים בגובה החזה, לא צמוד מדי','רגליים ברוחב האגן','סנטר מעט קדימה ולמטה'],t:'לצלם מגובה העיניים',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[21,36],[36,33]],[[36,24],[39,36],[24,34]]],l:[[[27,52],[26,73],[25,95]],[[33,52],[34,73],[35,95]]]},
+ {id:'pocket',he:'יד בכיס',c:'s',sp:['wall','out'],en:'standing casually with one hand in the trouser pocket and the other arm relaxed',
+  d:['יד אחת בכיס, האגודל בחוץ','היד השנייה רפויה לצד הגוף','רגל אחת קצת לפני השנייה'],t:'לסובב את הגוף מעט מהמצלמה',
+  h:[29,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[21,51]],[[36,24],[40,38],[35,51]]],l:[[[27,52],[29,73],[32,95]],[[33,52],[34,73],[37,95]]]},
+ {id:'pockets',he:'ידיים בכיסים',c:'s',sp:['wall','out'],en:'standing relaxed with both hands in the pockets, shoulders loose',
+  d:['שתי הידיים בכיסים','כתפיים רפויות','משקל על רגל אחת'],t:'צילום מלא, מהראש עד הנעליים',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[19,38],[26,51]],[[36,24],[41,38],[34,51]]],l:[[[27,52],[26,73],[25,95]],[[33,52],[35,73],[36,95]]]},
+ {id:'hips',he:'ידיים על המותניים',c:'s',sp:['out'],en:'standing with both hands on the hips, confident upright posture',
+  d:['כפות הידיים על המותניים','מרפקים פתוחים לצדדים','רגליים קצת פשוקות, משקל שווה'],t:'צילום מלא, מהראש עד כפות הרגליים',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[15,38],[26,50]],[[36,24],[45,38],[34,50]]],l:[[[27,52],[25,73],[22,95]],[[33,52],[35,73],[38,95]]]},
+ {id:'lean',he:'נשען על קיר',c:'s',sp:['wall'],en:'leaning one shoulder casually against a wall, legs crossed at the ankles',wall:1,
+  d:['כתף אחת נשענת על הקיר','להצליב את הרגליים בקרסוליים','ידיים רפויות או בכיס'],t:'המצלמה קצת מהצד, לא מול הקיר',
+  h:[38,13],n:[37,21],p:[31,52],a:[[[31,24],[28,37],[27,50]],[[42,25],[43,38],[37,49]]],l:[[[29,52],[31,73],[37,95]],[[33,52],[30,73],[27,95]]]},
+ {id:'back',he:'ידיים מאחור',c:'s',sp:[],en:'standing upright with both hands clasped behind the back',dash:1,
+  d:['לשלב ידיים מאחורי הגב','לזקוף את הגב ולפתוח את החזה','לעמוד ישר, רגליים קרובות'],t:'לצלם מקצת מהצד',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[23,38],[29,48]],[[36,24],[37,38],[31,48]]],l:[[[27,52],[27,73],[27,95]],[[33,52],[33,73],[33,95]]]},
+ {id:'hair',he:'יד בשיער',c:'s',sp:['wall'],en:'standing with one hand casually running through the hair, the other arm relaxed',
+  d:['יד אחת עוברת בשיער','המרפק פתוח כלפי חוץ','היד השנייה רפויה'],t:'גם חצי גוף מספיק כאן',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[44,17],[34,6]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[35,72],[37,95]]]},
+ {id:'chin',he:'יד על הסנטר',c:'s',sp:[],en:'standing thoughtfully with one hand touching the chin, the other arm folded across the body',
+  d:['יד אחת נוגעת בסנטר','היד השנייה מתחת למרפק','כתפיים רפויות'],t:'קרוב יותר, מהמותניים ומעלה',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[23,38],[37,40]],[[36,24],[38,40],[32,19]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[34,73],[36,95]]]},
+ {id:'turn',he:'חצי סיבוב',c:'s',sp:['out'],en:'body turned three-quarters to the side, one foot forward, face still toward the camera',
+  d:['לסובב את הגוף שלושה רבעים הצידה','רגל קדמית קצת לפנים','הפנים חוזרות אל המצלמה'],t:'הכתף הרחוקה קצת אחורה',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[27,24],[26,38],[27,51]],[[34,24],[36,38],[35,50]]],l:[[[29,52],[28,73],[26,95]],[[32,52],[35,73],[38,94]]]},
+ {id:'open',he:'ידיים פרושות',c:'s',sp:['out'],en:'standing joyfully with both arms spread wide open',
+  d:['לפרוש את הידיים לצדדים','לפתוח את החזה','רגליים קצת פשוקות'],t:'מקום פתוח, שמיים מאחור',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[14,26],[4,20]],[[36,24],[46,26],[56,20]]],l:[[[27,52],[25,73],[23,95]],[[33,52],[35,73],[37,95]]]},
+ {id:'wave',he:'נפנוף שלום',c:'s',sp:['out'],en:'standing and waving hello with one hand raised beside the head',
+  d:['יד אחת למעלה ליד הראש','כף יד פתוחה','היד השנייה רפויה'],t:'לצלם ברצף ולבחור את הרגע',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[45,21],[46,6]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[34,73],[36,95]]]},
+ {id:'walk',he:'הליכה',c:'m',sp:['out'],en:'walking naturally mid-stride, arms swinging slightly',
+  d:['ללכת לאט לכיוון המצלמה','הידיים זזות בטבעיות','לא להסתכל על הרגליים'],t:'טיימר של 10 שניות ולהתחיל ללכת',
+  h:[32,12],n:[31,20],p:[30,52],a:[[[25,24],[23,37],[19,48]],[[37,24],[37,37],[41,48]]],l:[[[28,52],[26,73],[19,93]],[[32,52],[37,72],[42,95]]]},
+ {id:'jump',he:'קפיצה',c:'m',sp:['out'],en:'jumping in the air with joy, arms raised high, knees bent',air:1,
+  d:['לקפוץ ולכופף ברכיים','ידיים למעלה','לנסות כמה פעמים'],t:'מצלמה נמוכה, קרוב לקרקע',
+  h:[30,8],n:[30,16],p:[30,46],a:[[[24,20],[19,10],[15,2]],[[36,20],[41,10],[45,2]]],l:[[[27,46],[23,61],[28,76]],[[33,46],[38,60],[42,74]]]},
+ {id:'sit',he:'ישיבה',c:'i',sp:['chair'],en:'sitting relaxed on a simple seat, forearms resting on the knees',seat:1,
+  d:['לשבת על קצה הכיסא','אמות על הברכיים','גב ישר, נוטה מעט קדימה'],t:'המצלמה בגובה העיניים של היושב',
+  h:[28,24],n:[29,32],p:[28,63],a:[[[23,36],[24,51],[36,60]],[[35,36],[37,50],[42,60]]],l:[[[26,63],[41,63],[41,95]],[[30,63],[44,66],[45,95]]]},
+ {id:'chairx',he:'רגל על רגל',c:'i',sp:['chair'],en:'sitting on a chair with one leg crossed over the other, hands resting on the knee',seat:1,
+  d:['לשבת עמוק בכיסא','רגל אחת על השנייה','ידיים על הברך העליונה'],t:'לצלם קצת מהצד',
+  h:[28,24],n:[29,32],p:[28,63],a:[[[23,36],[25,51],[38,58]],[[35,36],[37,50],[41,59]]],l:[[[26,63],[41,63],[41,95]],[[30,63],[43,60],[50,78]]]},
+ {id:'floor',he:'ישיבה על הרצפה',c:'i',sp:['floor'],en:'sitting cross-legged on the floor, hands resting on the knees',
+  d:['לשבת בשיכול רגליים','ידיים על הברכיים','גב זקוף'],t:'מצלמה נמוכה, בגובה החזה שלך',
+  h:[30,40],n:[30,48],p:[30,78],a:[[[24,52],[20,66],[17,84]],[[36,52],[40,66],[43,84]]],l:[[[27,78],[14,87],[33,92]],[[33,78],[46,87],[27,92]]]},
+ {id:'steps',he:'ישיבה על מדרגות',c:'i',sp:['stairs','out'],en:'sitting on outdoor steps, leaning back on both hands, legs stretched forward and relaxed',steps:1,
+  d:['לשבת על מדרגה','להישען אחורה על הידיים','רגליים ישרות קדימה'],t:'לצלם מהמדרגות התחתונות, קצת מלמטה',
+  h:[22,34],n:[24,42],p:[30,70],a:[[[20,45],[16,57],[13,71]],[[28,45],[23,57],[20,71]]],l:[[[29,70],[43,58],[48,85]],[[31,70],[46,62],[53,86]]]},
+ {id:'crouch',he:'כריעה',c:'i',sp:['floor','stairs','out'],en:'crouching down casually, forearms resting on the knees',
+  d:['לרדת לכריעה','אמות על הברכיים','משקל על כפות הרגליים'],t:'המצלמה בגובה שלך',
+  h:[30,46],n:[28,54],p:[22,80],a:[[[23,58],[33,67],[42,72]],[[33,58],[39,64],[47,70]]],l:[[[21,80],[38,64],[36,95]],[[23,80],[41,68],[44,95]]]},
+ {id:'bover',he:'מבט מעבר לכתף',c:'b',sp:['out','wall'],back:1,look:1,en:'seen from behind with the back toward the camera, looking back over one shoulder toward the camera',
+  d:['לעמוד עם הגב למצלמה','לסובב רק את הראש מעבר לכתף','משקל על רגל אחת'],t:'לצלם מגובה הכתפיים',
+  h:[33.5,12.5],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[38,38],[38,51]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[34,73],[36,95]]]},
+ {id:'bview',he:'מול הנוף',c:'b',sp:['out'],back:1,en:'standing with the back to the camera, looking ahead at the view, arms relaxed at the sides',
+  d:['לעמוד עם הגב למצלמה','להסתכל קדימה אל הנוף','ידיים רפויות, רגליים קצת פשוקות'],t:'להשאיר הרבה נוף מעל הראש',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[21,51]],[[36,24],[38,38],[39,51]]],l:[[[27,52],[26,73],[25,95]],[[33,52],[34,73],[35,95]]]},
+ {id:'bwalk',he:'הולך מהמצלמה',c:'b',sp:['out'],back:1,en:'seen from behind, walking away from the camera, mid-stride',
+  d:['להתחיל ללכת הלאה מהמצלמה','צעדים רגילים, לא מהר','ידיים זזות בטבעיות'],t:'טיימר של 10 שניות ולהתחיל ללכת',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[21,37],[20,49]],[[36,24],[38,37],[40,48]]],l:[[[27,52],[27,73],[27,95]],[[33,52],[34,72],[35,89]]]},
+ {id:'bopen',he:'ידיים לשמיים',c:'b',sp:['out'],back:1,en:'back to the camera, both arms raised wide open toward the sky',
+  d:['גב למצלמה','להרים את שתי הידיים באלכסון למעלה','לפתוח את החזה'],t:'מצלמה נמוכה, שמיים ברקע',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[16,15],[9,6]],[[36,24],[44,15],[51,6]]],l:[[[27,52],[25,73],[23,95]],[[33,52],[35,73],[37,95]]]},
+ {id:'bhair',he:'ידיים בשיער',c:'b',sp:['out','wall'],back:1,en:'back to the camera, both hands lifting the hair up',
+  d:['גב למצלמה','שתי הידיים מרימות את השיער','מרפקים פתוחים לצדדים'],t:'אור מהצד מבליט את הקווים',
+  h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[17,16],[26,8]],[[36,24],[43,16],[34,8]]],l:[[[27,52],[27,73],[26,95]],[[33,52],[34,73],[35,95]]]},
+ {id:'bhip',he:'יד על המותן מהגב',c:'b',sp:['wall','out'],back:1,look:1,en:'back to the camera, one hand on the hip, weight on one leg, head turned slightly to the side',
+  d:['גב למצלמה, משקל על רגל אחת','יד אחת על המותן','להפנות את הראש מעט הצידה'],t:'צילום מלא, מהראש עד הנעליים',
+  h:[32,12.3],n:[30,20],p:[31,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[44,37],[36,49]]],l:[[[28,52],[27,73],[25,95]],[[34,52],[35,73],[35,95]]]},
+ {id:'bsit',he:'ישיבה מהגב',c:'b',sp:['chair','stairs','out'],back:1,seat:1,en:'sitting with the back to the camera, looking out at the view',
+  d:['לשבת עם הגב למצלמה','גב ישר, כתפיים רפויות','להסתכל קדימה אל הנוף'],t:'לצלם מעט מלמעלה',
+  h:[30,27],n:[30,35],p:[30,63],a:[[[24,39],[21,51],[22,62]],[[36,39],[39,51],[38,62]]],l:[[[27,63],[26,65],[25,66]],[[33,63],[34,65],[35,66]]]}
+];
+const pl=pts=>pts.map((q,i)=>(i?'L':'M')+q.join(' ')).join('');
+// mannequin: a soft see-through body built on the same joints
+const G={m:{sh:7.3,ch:6.4,wa:4.8,hi:4.8,ua:4.4,fa:3.7,th:6.3,sn:4.6,hd:[5.2,6.4],hn:2.1},f:{sh:5.3,ch:5.8,wa:3.2,hi:6.4,ua:3.7,fa:3.2,th:6.5,sn:4.2,hd:[4.8,6],hn:1.8}};
+let sex='m';try{sex=localStorage.getItem('mqSex')||'m'}catch(e){}
+const inner=o=>{
+ const g=G[sex],n=o.n,p=o.p,vx=p[0]-n[0],vy=p[1]-n[1],Ln=Math.hypot(vx,vy),qx=-vy/Ln,qy=vx/Ln;
+ const at=(t,w,sd)=>[n[0]+vx*t+qx*w*sd,n[1]+vy*t+qy*w*sd];
+ const near=(pt,t,w)=>{const A=at(t,w,1),B=at(t,w,-1);return Math.hypot(A[0]-pt[0],A[1]-pt[1])<Math.hypot(B[0]-pt[0],B[1]-pt[1])?A:B};
+ const f=v=>v.map(x=>x.toFixed(1)).join(' ');
+ const seg=(a,b,w,cl='')=>`<path class="b ${cl}" d="M${f(a)}L${f(b)}" stroke-width="${w}"/>`;
+ const hl=(a,b,w)=>`<path class="hl" d="M${f([a[0]-.5,a[1]-.5])}L${f([b[0]-.5,b[1]-.5])}" stroke-width="${(w*.32).toFixed(1)}"/>`;
+ const torso=[at(.1,g.sh,1),at(.32,g.ch,1),at(.62,g.wa,1),at(.92,g.hi,1),at(1.05,g.hi*.72,1),at(1.05,g.hi*.72,-1),at(.92,g.hi,-1),at(.62,g.wa,-1),at(.32,g.ch,-1),at(.1,g.sh,-1)];
+ const sm='class="fig sm"';
+ const props=(o.seat?`<path ${sm} d="M16 65H34M19 65V96M31 65V96"/>`:'')+(o.wall?`<path ${sm} d="M47 2V96"/>`:'')+(o.steps?`<path ${sm} d="M4 72H34V96M34 86H58"/>`:'')+(o.air?`<path ${sm} stroke-dasharray="2 3" d="M18 95H44"/>`:'');
+ let b='',h='',j='';
+ o.l.forEach(l=>{const s0=near(l[0],.93,g.hi-2.3);b+=seg(s0,l[1],g.th)+seg(l[1],l[2],g.sn)+`<ellipse class="b" cx="${l[2][0]}" cy="${l[2][1]-.6}" rx="3.1" ry="1.6"/>`;h+=hl(s0,l[1],g.th)+hl(l[1],l[2],g.sn);j+=`<circle class="j" cx="${l[1][0]}" cy="${l[1][1]}" r="${(g.sn*.55).toFixed(1)}"/>`});
+ b+=`<path class="b t" stroke-width="2.4" d="M${torso.map(f).join('L')}Z"/>`;h+=hl(at(.15,g.sh*.4,1),at(.8,g.hi*.4,1),6);
+ o.a.forEach(a=>{const s0=near(a[0],.1,g.sh-1.4);b+=seg(s0,a[1],g.ua)+seg(a[1],a[2],g.fa,o.dash?'dim':'')+`<circle class="b${o.dash?' dim':''}" cx="${a[2][0]}" cy="${a[2][1]}" r="${g.hn}"/>`;h+=hl(s0,a[1],g.ua);j+=`<circle class="j" cx="${a[1][0]}" cy="${a[1][1]}" r="${(g.fa*.55).toFixed(1)}"/>`});
+ b+=seg(n,[n[0]+(o.h[0]-n[0])*.6,n[1]+(o.h[1]-n[1])*.6],3.3);
+ if(o.back){const cx=o.h[0]-(o.look?(o.h[0]-n[0])*.45:0);j+=`<path class="sp" d="M${f(at(.14,0,1))}L${f(at(.9,0,1))}"/>`;b+=`<ellipse class="b" cx="${o.h[0]}" cy="${o.h[1]}" rx="${g.hd[0]}" ry="${g.hd[1]}"/>`;j+=`<ellipse class="j" cx="${cx.toFixed(1)}" cy="${o.h[1]-.4}" rx="${(g.hd[0]*.92).toFixed(1)}" ry="${(g.hd[1]*.9).toFixed(1)}"/>`}
+ const bun=sex==='f'?`<circle class="b" cx="${o.h[0]+3.6}" cy="${o.h[1]-4.2}" r="2.6"/>`:'';
+ b+=bun+`<ellipse class="b" cx="${o.h[0]}" cy="${o.h[1]}" rx="${g.hd[0]}" ry="${g.hd[1]}"/>`;
+ if(!o.back)h+=`<path class="hl" d="M${o.h[0]-g.hd[0]*.62} ${o.h[1]+1}Q${o.h[0]-g.hd[0]*.62} ${o.h[1]-g.hd[1]*.62} ${o.h[0]} ${o.h[1]-g.hd[1]*.7}" stroke-width="1.2"/>`;
+ return `${props}<g class="mq">${b}${j}${h}</g>`;
+};
+const draw=o=>`<svg viewBox="0 0 60 100" aria-hidden="true">${inner(o)}</svg>`;
+
+let img=null,dims=null,sel=null,seed=0,lastUrl=null,beforeUrl=null,cat='all',spot=null,ref=null,refUrl=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=[
+ {id:'none',he:'כמו בתמונה',e:'d',m:'M9.5 15.5H14.5'},
+ {id:'smile',he:'חיוך',e:'d',m:'M8.5 14.5Q12 17.8 15.5 14.5',en:'a soft, natural closed-mouth smile'},
+ {id:'big',he:'חיוך רחב',e:'h',m:'M8 14H16Q16 18.5 12 18.5Q8 18.5 8 14Z',en:'a big happy smile showing the teeth'},
+ {id:'laugh',he:'צחוק',e:'h',m:'M7.5 13.6H16.5Q16 19.2 12 19.2Q8 19.2 7.5 13.6Z',en:'laughing out loud, eyes crinkled with joy'},
+ {id:'tongue',he:'לשון בחוץ',e:'d',m:'M9 15H15M10.8 15V17.2Q12 18.8 13.2 17.2V15',en:'playfully sticking the tongue out'},
+ {id:'wink',he:'קריצה',e:'w',m:'M8.5 14.5Q12 17.8 15.5 14.5',en:'winking with one eye and a small smile'},
+ {id:'scrunch',he:'פרצוף מכווץ',e:'x',m:'M9.5 16L11 15L12.5 16L14 15',en:'a playful scrunched-up face, nose wrinkled and eyes squeezed'},
+ {id:'kiss',he:'נשיקה',e:'d',m:'M12.4 14.3Q14.4 15.6 12.4 16.9',en:'blowing a kiss with puckered lips'},
+ {id:'wow',he:'מופתע',e:'o',m:'',en:'a surprised expression, eyebrows raised and mouth slightly open'}
+];
+let expr='none';
+// small tweaks on the pose that is already in the photo; ghost = where it was
+const B={h:[30,12],n:[30,20],p:[30,52],a:[[[24,24],[22,38],[22,51]],[[36,24],[38,38],[38,51]]],l:[[[27,52],[27,73],[27,95]],[[33,52],[33,73],[33,95]]]};
+const tw=(he,en,ch,gh)=>({he,en,o:Object.assign(JSON.parse(JSON.stringify(B)),ch),g:gh?Object.assign(JSON.parse(JSON.stringify(B)),gh):B});
+const T=[
+ tw('אגן הצידה','shift the hips slightly to one side in a gentle hip pop, weight on one leg',{p:[33,52],l:[[[30,52],[28,73],[25,95]],[[36,52],[35,73],[35,95]]]}),
+ tw('רגל הצידה','move one leg a little out to the side',{l:[[[27,52],[27,73],[27,95]],[[33,52],[37,73],[42,95]]]}),
+ tw('ברך מכופפת','bend one knee slightly inward, relaxed',{l:[[[27,52],[27,73],[27,95]],[[33,52],[31,72],[35,93]]]}),
+ tw('רגליים מוצלבות','cross the legs at the ankles while standing',{l:[[[27,52],[29,73],[34,95]],[[33,52],[31,73],[26,95]]]}),
+ tw('יד על המותן','put one hand on the hip, the other arm stays as it is',{a:[[[24,24],[22,38],[22,51]],[[36,24],[44,38],[35,50]]]}),
+ tw('יד בכיס','put one hand in the pocket, the other arm stays as it is',{a:[[[24,24],[22,38],[22,51]],[[36,24],[40,38],[34,51]]]}),
+ tw('יד בשיער','raise one hand to touch the hair',{a:[[[24,24],[22,38],[22,51]],[[36,24],[44,17],[34,6]]]}),
+ tw('יד ליד הפנים','bring one hand gently up near the chin',{a:[[[24,24],[22,38],[22,51]],[[36,24],[40,36],[34,19]]]}),
+ tw('ידיים רפויות','let both arms hang naturally and relaxed at the sides',{},{a:[[[24,24],[18,36],[27,44]],[[36,24],[42,36],[33,44]]]}),
+ tw('ראש מוטה','tilt the head slightly to one side',{h:[32.6,12.6]}),
+ tw('גב זקוף','stand straighter with the chest open and shoulders relaxed back',{},{h:[31.5,15],n:[30.5,22.5]}),
+ tw('סיבוב קל','turn the body slightly to the side, about 20 degrees, face still toward the camera',{a:[[[26,24],[25,38],[25,51]],[[35,24],[37,38],[37,50]]],l:[[[28,52],[28,73],[28,95]],[[32,52],[33,73],[34,95]]]})
+];
+const twSel=new Set();
+const renderTweaks=()=>{
+ $('#tweaks').innerHTML=T.map((t,i)=>`<button data-t="${i}" aria-pressed="${twSel.has(i)}"><svg viewBox="0 0 60 100" aria-hidden="true"><g class="gh">${inner(t.g)}</g>${inner(t.o)}</svg>${t.he}</button>`).join('');
+ $('#twBox').classList.toggle('off',!img);
+ $('#twHead').innerHTML=img?'שינויים קטנים בפוזה שבתמונה. אפשר לבחור כמה, והשאר נשאר כמו שהוא.':'שינויים קטנים בפוזה שבתמונה. אפשר לבחור כמה. <b>קודם להעלות תמונה</b>';
+};
+$('#tweaks').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const i=+b.dataset.t;
+ twSel.has(i)?twSel.delete(i):twSel.add(i);
+ if(twSel.size&&sel!==null){sel=null;render()}
+ renderTweaks();ready();
+});
+const eyes={d:'<circle class="fd" cx="8.5" cy="10" r="1.1"/><circle class="fd" cx="15.5" cy="10" r="1.1"/>',h:'<path d="M7 10.5Q8.5 8.8 10 10.5M14 10.5Q15.5 8.8 17 10.5"/>',w:'<circle class="fd" cx="8.5" cy="10" r="1.1"/><path d="M14 10.2Q15.5 11.2 17 10.2"/>',x:'<path d="M7 8.6L9.8 10L7 11.4M17 8.6L14.2 10L17 11.4"/>',o:'<circle cx="8.5" cy="10" r="1.5"/><circle cx="15.5" cy="10" r="1.5"/><circle cx="12" cy="16" r="1.8"/>'};
+const face=x=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${eyes[x.e]}${x.m?`<path d="${x.m}"/>`:''}</svg>`;
+const renderFaces=()=>{$('#faces').innerHTML=E.map(x=>`<button data-e="${x.id}" aria-pressed="${expr===x.id}">${face(x)}${x.he}</button>`).join('')};
+$('#faces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;expr=b.dataset.e;renderFaces();ready()});
+$('#sex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sex=b.dataset.x;try{localStorage.setItem('mqSex',sex)}catch(_){}render();renderTweaks()});
+const render=()=>{
+ document.querySelectorAll('#sex button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===sex));
+ const n=k=>P.filter(o=>k==='all'||o.c===k).length;
+ $('#cats').innerHTML=['all','s','i','m','b'].map(k=>`<button data-c="${k}" aria-pressed="${cat===k}">${k==='all'?'הכול':C[k]}<i>${n(k)}</i></button>`).join('');
+ $('#spots').innerHTML='<span>איפה אתה?</span>'+Object.keys(SP).map(k=>`<button data-s="${k}" aria-pressed="${spot===k}">${SP[k]}</button>`).join('');
+ const list=P.map((o,i)=>[o,i]).filter(([o])=>(cat==='all'||o.c===cat)&&(!spot||o.sp.includes(spot)));
+ const refCard=`<button class="card ref" data-i="ref" aria-pressed="${sel==='ref'}">${refUrl?`<img class="ph" src="${refUrl}" alt="">`:`<svg viewBox="0 0 60 100" aria-hidden="true"><path class="fig sm" d="M30 40V60M20 50H40"/></svg>`}<span class="k">הפוזות שלי</span><span class="nm">${refUrl?'פוזה מתמונה':'מתמונה שלך'}</span></button>`;
+ $('#poses').innerHTML=refCard+list.map(([o,i],k)=>`<button class="card" data-i="${i}" aria-pressed="${sel===i}" style="animation-delay:${.05+k*.04}s">${draw(o)}<span class="k">${C[o.c]}</span><span class="nm">${o.he}</span></button>`).join('');
+ const ch=$('#chosen');
+ if(sel===null){ch.hidden=true}else{ch.hidden=false;ch.innerHTML=`נבחרה: <b>${sel==='ref'?'פוזה מתמונה שלך':P[sel].he}</b>${sel!=='ref'?'<button class="link" id="chCam">לצלם איתה</button>':''}`;const cc=$('#chCam');if(cc)cc.onclick=()=>camOpen(sel)}
+};
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render()});
+$('#spots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;spot=spot===b.dataset.s?null:b.dataset.s;render()});
+try{$('#tok').value=localStorage.getItem('hfTok')||''}catch(e){}
+$('#tok').addEventListener('input',e=>{try{localStorage.setItem('hfTok',e.target.value.trim())}catch(_){}});
+
+const ready=()=>{
+ const ok=img&&((sel!==null&&(sel!=='ref'||ref))||$('#custom').value.trim()||expr!=='none'||twSel.size>0);
+ $('#run').disabled=!ok;$('#gem').disabled=!ok;
+ $('#hint').textContent=!img?'כדי לתקן תמונה: קודם להעלות אותה.':ok?'מוכן. בדרך כלל לוקח בין חצי דקה לשתיים.':'עכשיו לבחור פוזה מהספרייה.';
+};
+// sheet
+const sheet=$('#sheet'),veil=$('#veil');
+const close=()=>{sheet.classList.remove('on');veil.classList.remove('on')};
+veil.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const openSheet=i=>{
+ const o=P[i];
+ $('#shBody').innerHTML=`<div class="sh-top">${draw(o)}<div><p>${C[o.c]}${o.sp.length?' · '+o.sp.map(k=>SP[k]).join(', '):''}</p><h2 id="shName">${o.he}</h2></div></div>
+  <ol class="dir">${o.d.map(x=>`<li>${x}</li>`).join('')}</ol><p class="tip">טיפ למצלמה: ${o.t}</p>
+  <div class="sh-acts"><button class="btn" id="shFix">לתקן תמונה לפוזה הזו</button><button class="link" id="shCam">לצלם עם הדמות</button></div>`;
+ sheet.classList.add('on');veil.classList.add('on');
+ $('#shFix').onclick=()=>{sel=i;twSel.clear();renderTweaks();render();ready();close();(img?$('#run'):$('#drop')).scrollIntoView({behavior:'smooth',block:'center'});if(!img)$('#hint').textContent='עכשיו להעלות את התמונה שרוצים לתקן.'};
+ $('#shCam').onclick=()=>{sel=i;twSel.clear();renderTweaks();render();ready();close();camOpen(i)};
+ $('#shFix').focus();
+};
+$('#poses').addEventListener('click',e=>{
+ const b=e.target.closest('.card');if(!b)return;
+ if(b.dataset.i==='ref'){if(!ref||sel==='ref'){$('#refFile').click();return}sel='ref';twSel.clear();renderTweaks();render();ready();return}
+ openSheet(+b.dataset.i);
+});
+$('#custom').addEventListener('input',ready);
+
+// load + shrink the photo to max 1024 on the long side, sizes in steps of 16
+const shrink=(f,max,cb)=>{
+ if(!f||!f.type.startsWith('image/'))return;
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{
+  const k=Math.min(1,max/Math.max(im.width,im.height));
+  const w=Math.max(256,Math.round(im.width*k/16)*16),h=Math.max(256,Math.round(im.height*k/16)*16);
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  c.toBlob(b=>{URL.revokeObjectURL(u);cb(b,w,h)},'image/jpeg',.92);
+ };
+ im.src=u;
+};
+$('#refFile').addEventListener('change',e=>shrink(e.target.files[0],768,b=>{
+ ref=b;if(refUrl)URL.revokeObjectURL(refUrl);refUrl=URL.createObjectURL(b);sel='ref';twSel.clear();renderTweaks();render();ready();e.target.value='';
+}));
+const load=f=>shrink(f,1024,(b,w,h)=>{{
+   img=b;dims=[w,h];if(beforeUrl)URL.revokeObjectURL(beforeUrl);beforeUrl=URL.createObjectURL(b);
+   const d=$('#drop');d.querySelector('img')?.remove();
+   const v=new Image();v.src=beforeUrl;v.alt='התמונה שבחרת';d.appendChild(v);$('#dropTxt').hidden=true;
+   $('#meta').textContent='התמונה מוכנה';$('#clear').hidden=false;renderTweaks();ready();
+}});
+$('#file').addEventListener('change',e=>load(e.target.files[0]));
+$('#clear').onclick=()=>$('#file').click();
+const dr=$('#drop');
+['dragenter','dragover'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+
+const prompt=()=>{
+ const c=$('#custom').value.trim(),x=E.find(v=>v.id===expr);
+ const keep=`Keep it exactly the same person: identical face shape, bone structure, eyes, nose, lip shape, skin tone and texture, makeup, eyebrows, facial hair and hairstyle. Keep the same clothing, background, lighting, colors and camera framing. Photorealistic, natural anatomy, correct hands.`;
+ const ex=expr==='none'?'Keep the facial expression as it is.':`Change ONLY the facial expression to ${x.en} - the expression changes, the face itself and the makeup do not.`;
+ if(sel==='ref')return `Make the person in the FIRST image take exactly the same body pose as the person in the SECOND image: same arm, hand, leg and torso positions, head tilt and body angle. Use the second image ONLY as a pose reference - do not copy that person's face, body shape, clothes or background.${c?` Extra note from the user in Hebrew: "${c}".`:''} ${ex} ${keep}`;
+ let ps;
+ if(sel!==null)ps=`Change the body pose of the person to: ${P[sel].en}.${P[sel].back?' This is a back view: the person turns their back to the camera. Keep the same hairstyle, hair color and length, clothing and body shape. If any part of the face is still visible, it must remain the exact same person.':''}${c?` Extra note from the user in Hebrew: "${c}".`:''}`;
+ else if(twSel.size)ps=`Keep the person's current body pose almost exactly as it is and make only these small adjustments: ${[...twSel].map(i=>T[i].en).join('; ')}.${c?` Extra note from the user in Hebrew: "${c}".`:''} Everything else in the pose stays the same.`;
+ else if(c)ps=`Change the body pose as the user describes it in Hebrew: "${c}".`;
+ else ps='Keep the body pose exactly as it is.';
+ return `Edit this photo of a person. ${ps} ${ex} ${keep}`;
+};
+
+const out=$('#out'),res=$('#result');
+const show=h=>{res.hidden=false;out.innerHTML=h;res.scrollIntoView({behavior:'smooth',block:'start'})};
+
+let gc=null;
+const run=async()=>{
+ $('#run').disabled=true;seed=Math.floor(Math.random()*2**31);
+ show(`<div class="wait"><p id="st">מתחבר לשרת החינמי…</p><div class="line"></div><p>אפשר להשאיר את המסך פתוח ולחזור עוד רגע.</p></div>`);
+ const st=t=>{const e=$('#st');if(e)e.textContent=t};
+ try{
+  gc=gc||await import('https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js');
+  const tok=$('#tok').value.trim();
+  const cl=await gc.Client.connect(S,tok?{hf_token:tok}:{});
+  st('בתור. המודל מצייר את הפוזה החדשה…');
+  const f=gc.handle_file(img),fr=sel==='ref'&&ref?gc.handle_file(ref):null;
+  const g1=[{image:f,caption:null}].concat(fr?[{image:fr,caption:null}]:[]),g2=[f].concat(fr?[fr]:[]);
+  const args=g=>[g,prompt(),seed,false,4.0,40,dims[1],dims[0],false];
+  let r;
+  try{r=await cl.predict('/infer',args(g1))}
+  catch(e1){if(/quota|GPU|exceed/i.test(String(e1?.message||e1)))throw e1;r=await cl.predict('/infer',args(g2))}
+  const d=r.data[0];const url=d?.url||d?.[0]?.image?.url||d?.[0]?.url||d?.image?.url;
+  if(!url)throw new Error('empty');
+  lastUrl=url;done(url);
+ }catch(e){fail(e)}
+ finally{ready()}
+};
+const done=url=>{
+ show(`<div class="cmp"><div class="box" id="box" style="--ar:${dims[0]}/${dims[1]}">
+  <img src="${esc(url)}" alt="אחרי"><img class="before" src="${beforeUrl}" alt="לפני"><div class="bar"></div>
+  <input type="range" min="0" max="100" value="50" id="cut" aria-label="השוואה לפני ואחרי"></div>
+  <div class="tags"><span>לפני</span><span>אחרי</span></div></div>
+  <div class="acts"><button class="btn" id="dl">לשמור את התמונה</button><button class="link" id="again">עוד גרסה</button><button class="link" id="gem2">לנסות בג'מיני</button></div>
+  <p class="hint">גוררים את הקו כדי להשוות.</p>`);
+ const box=$('#box');$('#cut').oninput=e=>{box.style.setProperty('--cut',e.target.value+'%');box.querySelector('.bar').style.left=e.target.value+'%'};
+ $('#again').onclick=run;$('#gem2').onclick=gem;
+ $('#dl').onclick=async()=>{
+  try{const b=await (await fetch(url)).blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pose.png';document.body.appendChild(a);a.click();a.remove()}
+  catch(e){window.open(url,'_blank')}
+ };
+};
+const fail=e=>{
+ const m=String(e?.message||e||'');
+ let why='השרת החינמי לא ענה הפעם.';
+ if(/quota|exceed|GPU/i.test(m))why='נגמרה המכסה החינמית להיום בשרת הזה.';
+ else if(/queue|busy|full/i.test(m))why='התור בשרת מלא כרגע.';
+ else if(/fetch|network|Failed to|import|CSP|refused/i.test(m))why='הדף הזה לא מצליח להתחבר לשרת מכאן. בדפדפן רגיל זה עובד.';
+ show(`<p class="err">${why} אפשר לנסות שוב בעוד כמה דקות, להוסיף מפתח חינמי למטה, או לעבור לג'מיני.</p>
+  <div class="acts"><button class="btn" id="gem3">לעשות את זה בג'מיני</button><button class="link" id="retry">לנסות שוב</button></div>`);
+ $('#gem3').onclick=gem;$('#retry').onclick=run;
+};
+const gem=async()=>{
+ let copied=false;
+ try{await navigator.clipboard.writeText(prompt());copied=true}catch(e){}
+ show(`<div class="wait"><p>${copied?'ההוראה הועתקה.':'ההוראה מוכנה, צריך להעתיק אותה:'}</p>
+  ${copied?'':`<p style="direction:ltr;text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all">${esc(prompt())}</p>`}
+  <ol class="steps"><li>לפתוח את ג'מיני, באפליקציה או באתר</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':'לצרף את אותה תמונה'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
+  <div class="acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
+  <p class="hint">בג'מיני החינמי יש מכסה יומית נדיבה של תמונות.</p></div>`);
+};
+// camera with see-through pose figure
+const cam=$('#cam'),vid=$('#vid'),ov=$('#ov');
+let stream=null,facing='user',timer=3,ox=0,oy=0,flip=1,snapBlob=null;
+const stopCam=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+const startCam=async()=>{
+ stopCam();$('#camErr').style.display='none';
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('none');
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
+  vid.srcObject=stream;vid.classList.toggle('mir',facing==='user');await vid.play().catch(()=>{});
+ }catch(e){
+  const ce=$('#camErr');ce.style.display='grid';
+  ce.innerHTML=`<div>המצלמה לא נפתחה כאן.<br>בתוך החלון של קלוד המצלמה חסומה. בקובץ שנפתח בדפדפן, או באתר, היא עובדת אחרי שמאשרים גישה.<br><br><button id="camX2" style="text-decoration:underline">חזרה</button></div>`;
+  $('#camX2').onclick=camClose;
+ }
+};
+const camOpen=i=>{
+ if(i===null||i==='ref')return;
+ ov.innerHTML=inner(P[i]);ox=oy=0;flip=1;ov.style.setProperty('--ox','0px');ov.style.setProperty('--oy','0px');ov.style.setProperty('--of',1);
+ $('#snap').classList.remove('on');cam.classList.add('on');document.body.style.overflow='hidden';startCam();
+};
+const camClose=()=>{stopCam();cam.classList.remove('on');document.body.style.overflow=''};
+$('#camX').onclick=camClose;
+$('#camFlip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
+$('#ovFlip').onclick=()=>{flip*=-1;ov.style.setProperty('--of',flip)};
+$('#oh').oninput=e=>ov.style.setProperty('--oh',e.target.value+'%');
+$('#oo').oninput=e=>ov.style.setProperty('--oo',e.target.value/100);
+$('#timers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;timer=+b.dataset.t;$('#timers').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+// drag the figure to place it
+let drag=null;
+ov.addEventListener('pointerdown',e=>{drag=[e.clientX-ox,e.clientY-oy];ov.setPointerCapture(e.pointerId)});
+ov.addEventListener('pointermove',e=>{if(!drag)return;ox=e.clientX-drag[0];oy=e.clientY-drag[1];ov.style.setProperty('--ox',ox+'px');ov.style.setProperty('--oy',oy+'px')});
+ov.addEventListener('pointerup',()=>drag=null);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('#shot').onclick=async()=>{
+ if(!stream)return;
+ for(let k=timer;k>0;k--){$('#count').textContent=k;await wait(1000)}
+ $('#count').textContent='';
+ const c=document.createElement('canvas');c.width=vid.videoWidth;c.height=vid.videoHeight;const x=c.getContext('2d');
+ if(facing==='user'){x.translate(c.width,0);x.scale(-1,1)}
+ x.drawImage(vid,0,0);
+ c.toBlob(b=>{snapBlob=b;$('#snapImg').src=URL.createObjectURL(b);$('#snap').classList.add('on')},'image/jpeg',.92);
+};
+$('#snapAgain').onclick=()=>$('#snap').classList.remove('on');
+$('#snapSave').onclick=()=>{try{const a=document.createElement('a');a.href=$('#snapImg').src;a.download='pose-photo.jpg';document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+$('#snapUse').onclick=()=>{camClose();load(snapBlob);$('#drop').scrollIntoView({behavior:'smooth',block:'center'})};
+renderFaces();renderTweaks();render();ready();
+$('#run').onclick=run;$('#gem').onclick=gem;
+}
+</script>
+</body>
+</html>
