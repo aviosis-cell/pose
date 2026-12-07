@@ -611,21 +611,16 @@ const fail=e=>{
  $('#gem3').onclick=gem;$('#retry').onclick=run;
 };
 const gem=async()=>{
- let copied=false;
- try{await navigator.clipboard.writeText(prompt(true));copied=true}catch(e){}
- show(`<div class="wait"><p>${copied?'ההוראה הועתקה.':'ההוראה מוכנה, צריך להעתיק אותה:'}</p>
-  ${copied?'':`<p style="direction:ltr;text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all">${esc(prompt(true))}</p>`}
-  <ol class="steps"><li>לפתוח את ג'מיני, באפליקציה או באתר</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':'לצרף רק את התמונה שלך, בלי תמונת הפוזה. ככה ג׳מיני לא מעתיק פנים או גוף מהפסל'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
-  <div class="acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
-  <p class="hint">בג'מיני החינמי יש מכסה יומית נדיבה של תמונות.</p></div>`);
- const sp=$('#savePose');
- if(sp)sp.onclick=async()=>{
-  try{const b=await (await fetch(P[sel].img)).blob();
-   const f=new File([b],P[sel].id+'.webp',{type:b.type||'image/webp'});
-   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
-   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();
-  }catch(e){}
- };
+ const pr=prompt(true);
+ const copy=async()=>{try{await navigator.clipboard.writeText(pr);return true}catch(e){
+  try{const t=document.createElement('textarea');t.value=pr;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99999);const ok=document.execCommand('copy');t.remove();return ok}catch(_){return false}}};
+ const copied=await copy();
+ show(`<div class="wait"><p>${copied?'ההוראה הועתקה. אם צריך שוב, יש כפתור למטה.':'ההוראה מוכנה. לוחצים על להעתיק את ההוראה.'}</p>
+  <ol class="steps"><li>לפתוח את ג'מיני, שיחה חדשה</li><li>${sel==='ref'?'לצרף שתי תמונות: קודם שלך, אחר כך את תמונת הפוזה':'לצרף רק את התמונה שלך, בלי תמונת הפוזה. ככה ג׳מיני לא מעתיק פנים או גוף מהפסל'}</li><li>להדביק את ההוראה ולשלוח</li></ol>
+  <div class="acts"><button class="btn" id="cpy">להעתיק את ההוראה</button><a class="link" style="display:inline-flex;align-items:center" href="https://gemini.google.com/app" target="_blank" rel="noopener">לפתוח את ג'מיני</a></div>
+  <details style="margin-top:16px"><summary class="hint" style="cursor:pointer">לראות את ההוראה</summary><p dir="ltr" style="text-align:left;font-size:13px;background:var(--linen);padding:12px;user-select:all;-webkit-user-select:all;margin-top:8px">${esc(pr)}</p></details>
+  <p class="hint">אם יצא שהפנים או הגוף השתנו, לכתוב לו: הפנים והגוף השתנו, תחזיר אותם בדיוק כמו בתמונה המקורית ותשנה רק את הפוזה.</p></div>`);
+ $('#cpy').onclick=async()=>{const ok=await copy();const b=$('#cpy');b.textContent=ok?'הועתק ✓':'לא הצליח, להעתיק מלמטה';if(ok)setTimeout(()=>{if(b)b.textContent='להעתיק את ההוראה'},2200)};
 };
 // camera with see-through pose figure
 const cam=$('#cam'),vid=$('#vid'),ov=$('#ov');
