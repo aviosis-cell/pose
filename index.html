@@ -575,10 +575,11 @@ const run=async()=>{
  show(`<div class="wait"><p id="st">מתחבר לשרת החינמי…</p><div class="line"></div><p>אפשר להשאיר את המסך פתוח ולחזור עוד רגע.</p></div>`);
  const st=t=>{const e=$('#st');if(e)e.textContent=t};
  try{
-  gc=gc||await import('https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js');
+  var stage='1 import';
+  gc=gc||await import('https://cdn.jsdelivr.net/npm/@gradio/client@1/dist/index.min.js');stage='2 connect';
   const tok=$('#tok').value.trim();
   const cl=await gc.Client.connect(S,tok?{hf_token:tok}:{});
-  st('בתור. המודל מצייר את הפוזה החדשה…');
+  st('בתור. המודל מצייר את הפוזה החדשה…');stage='3 predict';
   let rb=sel==='ref'?ref:null;
   if(typeof sel==='number'&&P[sel].img&&(!P[sel].back||mode==='hair')){try{rb=await (await fetch(P[sel].img)).blob()}catch(_){rb=null}}
   const f=gc.handle_file(img),fr=rb?gc.handle_file(rb):null;
@@ -590,7 +591,7 @@ const run=async()=>{
   const d=r.data[0];const url=d?.url||d?.[0]?.image?.url||d?.[0]?.url||d?.image?.url;
   if(!url)throw new Error('empty');
   lastUrl=url;done(url);
- }catch(e){fail(e)}
+ }catch(e){try{e=new Error('['+stage+'] '+String(e?.message||e))}catch(_){}fail(e)}
  finally{ready()}
 };
 const done=url=>{
