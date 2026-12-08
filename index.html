@@ -500,12 +500,23 @@ const openSheet=i=>{
  const o=P[i];
  $('#shBody').innerHTML=`<div class="sh-top">${o.img?`<img src="${o.img}" alt="">`:draw(o)}<div><p>${C[o.c]}${o.sp.length?' · '+o.sp.map(k=>SP[k]).join(', '):''}</p><h2 id="shName">${o.he}</h2></div></div>
   <ol class="dir">${o.d.map(x=>`<li>${x}</li>`).join('')}</ol><p class="tip">טיפ למצלמה: ${o.t}</p>
-  <div class="sh-acts"><button class="btn" id="shFix">לתקן תמונה לפוזה הזו</button><button class="link" id="shCam">לצלם עם הדמות</button></div>`;
+  <div class="sh-acts"><button class="btn" id="shFix">לתקן תמונה לפוזה הזו</button><button class="link" id="shCam">לצלם עם הדמות</button></div>
+  ${o.img?`<div class="sh-acts" style="margin-top:6px"><button class="link" id="shSave">לשמור את תמונת הפוזה</button><button class="link" id="shCopy">להעתיק את המשפט של הפוזה</button></div><p class="hint">לדרימינה: קודם התמונה שלך, אחר כך תמונת הפוזה, ואז להדביק את המשפט.</p>`:''}`;
  sheet.classList.add('on');veil.classList.add('on');
  $('#shFix').onclick=()=>{sel=i;twSel.clear();renderTweaks();render();ready();close();(img?$('#run'):$('#drop')).scrollIntoView({behavior:'smooth',block:'center'});if(!img)$('#hint').textContent='עכשיו להעלות את התמונה שרוצים לתקן.'};
  $('#shCam').onclick=()=>{sel=i;twSel.clear();renderTweaks();render();ready();close();camOpen(i)};
+ const sv=$('#shSave'),scp=$('#shCopy');
+ if(sv)sv.onclick=async()=>{try{const bl=await (await fetch(o.img)).blob();const f=new File([bl],'pose-'+o.id+'.webp',{type:bl.type||'image/webp'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}catch(e){}};
+ if(scp)scp.onclick=async()=>{const t=posePrompt(i);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();x.setSelectionRange(0,99999);ok=document.execCommand('copy');x.remove()}catch(_){}}scp.textContent=ok?'הועתק ✓':'לא הצליח להעתיק';setTimeout(()=>{if(scp)scp.textContent='להעתיק את המשפט של הפוזה'},2500)};
  $('#shFix').focus();
 };
+const posePrompt=i=>{const o=P[i];return `I attached two images. The FIRST image is my real photo. The SECOND image is ONLY a pose reference (a cream sculpture).
+Edit my FIRST image so that I stand in EXACTLY the same pose as the figure in the second image: ${o.en}.
+Copy the pose precisely: the same position of each arm, each hand and fingers, each leg and foot, the same body turn, shoulder angle, hip angle and head tilt, and the same direction of the gaze. Compare with the second image and fix any difference in the pose.
+Do not change ANYTHING in my face or my body: same face, eyes, nose, lips, skin and makeup, same body size, waist, hips, arms, legs and weight. Do not slim or reshape me.
+Keep my own hair, my own clothes and shoes. Do not add a bag, straps, hat, sunglasses, phone or anything I do not have.
+The background must stay exactly the background of my FIRST image - same place, objects, colors and light. Ignore the place of the second image completely; do not copy its cream color, face, clothes or background.
+Photorealistic, natural anatomy, correct hands.`};
 $('#poses').addEventListener('click',e=>{
  const b=e.target.closest('.card');if(!b)return;
  if(b.dataset.i==='ref'){if(!ref||sel==='ref'){$('#refFile').click();return}sel='ref';twSel.clear();renderTweaks();render();ready();return}
