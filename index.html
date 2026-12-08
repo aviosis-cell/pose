@@ -614,7 +614,8 @@ const fail=e=>{
  else if(/queue|busy|full/i.test(m))why='התור בשרת מלא כרגע.';
  else if(/fetch|network|Failed to|import|CSP|refused/i.test(m))why='הדף הזה לא מצליח להתחבר לשרת מכאן. בדפדפן רגיל זה עובד.';
  show(`<p class="err">${why} אפשר לנסות שוב בעוד כמה דקות, להוסיף מפתח חינמי למטה, או לעבור לג'מיני.</p>
-  <div class="acts"><button class="btn" id="gem3">לעשות את זה בג'מיני</button><button class="link" id="retry">לנסות שוב</button></div>`);
+  <div class="acts"><button class="btn" id="gem3">לעשות את זה בג'מיני</button><button class="link" id="retry">לנסות שוב</button></div>
+  <p class="hint" dir="ltr" style="text-align:left;font-size:11px;opacity:.7;word-break:break-word">${esc(m.slice(0,220)||'no message')}</p>`);
  $('#gem3').onclick=gem;$('#retry').onclick=run;
 };
 const gem=async()=>{
